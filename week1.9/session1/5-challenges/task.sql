@@ -41,12 +41,26 @@ select name, price from menu_items
     order by price desc
     limit 1;
 
+select name, price from menu_items;
 
+-- First query has order/limit after where
+-- Second query does not order at all
+select name, price from menu_items
+    where is_vegetarian = 1
+    order by price
+    limit 5;
 
--- Write your sql for each task here - you can use comment (start with --) 
-    -- to add notes or number them. 
--- Remember your ; at the end of each query!
--- With multiple queries in the file, sql will run then one after the other 
-    -- and print them all out, 
-    -- so I recommend testing after each one.
+-- Returns all items of the lowest tied price
+select name, price, is_vegetarian from menu_items
+    where price = (
+        select price from menu_items
+        order by price
+        limit 1
+        );
 
+-- 178/1300
+select count(*) as "after_9pm" from orders
+    where time(order_time) > '21:00'; 
+
+select count(*) as "total_orders" from orders;
+    
